@@ -1,3 +1,8 @@
+# hw5
+
+## Original README.txt
+
+```
 Python starter framework — causal consistency
 
 Start three servers in separate terminals, using the SAME ordered port list:
@@ -30,6 +35,4 @@ Files:
     common.py: provided TCP/JSON utilities.
     client.py: provided interactive client and causal-context tracking.
     server.py: provided socket/thread framework; students implement TODOs.
-
-IMPORTANT: The server TODOs intentionally raise NotImplementedError.
-Students must implement causal consistency before READ/WRITE/UPDATE work.
+```
