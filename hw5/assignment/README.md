@@ -1,5 +1,15 @@
 # hw5
 
+## Pending Update Buffer
+
+* All UPDATEs are queued to simulate network latency. A background thread processes them at 5 second intervals.
+* The handling of this queue is known to be inffecient.
+
+## Implementation Assumptions
+
+* The server logs encountered exceptions, but does not attempt to recover from them.
+* Clients can be trusted to send accurate context values
+
 ## Original README.txt
 
 ```

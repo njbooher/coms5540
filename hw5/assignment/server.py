@@ -23,6 +23,7 @@ READ/WRITE operations sleep while waiting for causal dependencies.
 import socket
 import sys
 import threading
+import time
 
 from common import (
     HOST,
@@ -216,13 +217,7 @@ def handle_update(message):
         }
     """
     with condition:
-        
-        if can_apply_update(message['timestamp'], message['origin']):
-            apply_update(message)
-        else:
-            pending_updates.append(message)
-    
-        check_pending_updates()
+        pending_updates.append(message)
 
     """
     Return an acknowledgement after the UPDATE has been received and either
@@ -248,6 +243,11 @@ def handle_request(message):
 
     return {"status": "ERROR", "message": "Unknown request type"}
 
+def background_check_pending_updates():
+    while True:
+        time.sleep(5)
+        with condition:
+            check_pending_updates()
 
 # ----------------------------------------------------------------------
 # Provided TCP server framework
@@ -294,6 +294,13 @@ def serve_connection(conn, addr):
 
 def run_server():
     host, port = HOST, my_port
+
+    updates_thread = threading.Thread(
+            target=background_check_pending_updates,
+            args=(),
+            daemon=True,
+        )
+    updates_thread.start()
 
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server_sock:
         server_sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
