@@ -137,14 +137,18 @@ def check_pending_updates():
 
     This function is called while 'condition' is held.
     """
+    global pending_updates
     applied_update = True
     while applied_update:
         applied_update = False
+        new_pending_updates = []
         for update in pending_updates:
             if can_apply_update(update['timestamp'], update['origin']):
                 apply_update(update)
                 applied_update = True
-
+            else:
+                new_pending_updates.append(update)
+        pending_updates = new_pending_updates
 
 # ----------------------------------------------------------------------
 # Request handlers

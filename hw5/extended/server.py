@@ -136,10 +136,14 @@ class CausalServer:
         applied_update = True
         while applied_update:
             applied_update = False
+            new_pending_updates = []
             for update in self.pending_updates:
                 if self.can_apply_update(update['timestamp'], update['origin']):
                     self.apply_update(update)
                     applied_update = True
+                else:
+                    new_pending_updates.append(update)
+            self.pending_updates = new_pending_updates
 
     def background_check_pending_updates(self):
         while True:
