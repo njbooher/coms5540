@@ -8,20 +8,17 @@
 
 ### server.py
 
-* Reorganized as a class
+* Reorganized as a class, CausalServer
 * Maintains a dictionary rather than a single data value by adding an optional `bin` field to READ/WRITE/UPDATE messages. 
 * All UPDATEs are queued to simulate network latency. A background thread processes them at 5 second intervals.
+* PersistentCausalServer maintains a persistent connection to other replicas and any connecting clients
 
-### persistent_server.py 
+### client.py:
 
-Modified server that:
+* Reorganized as a class, InteractiveCausalClient
+* Also contains other classes CausalClient and PersistentCausalClient
 
-* Maintains a persistent connection to other replicas for sending UPDATEs
-* Maintains a persistent connection to any connecting clients
-
-### persistent_client.py
-
-Modified client that:
+#### PersistentCausalClient
 
 * Maintains a persistent connection to a set of replicas
 * Allows directing requests to specific replicas
