@@ -48,6 +48,10 @@ Then, in one window, run `bash hw4/start_replicas.sh`, and in another run `pytho
 * Several sockets are created with the assumption they don't go bad
 * Clients can be trusted to send accurate context values
 
+## Future Work
+
+Pending updates implementation is inefficient and could probably use a specialized data structure.
+
 ## Original README.txt
 
 ```
