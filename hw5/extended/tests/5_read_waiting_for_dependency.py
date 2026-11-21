@@ -1,13 +1,22 @@
 import sys
 sys.path.append('.')
-from client import PersistentCausalClient
+import argparse
+from client import CausalClient, PersistentCausalClient
 
-def main():
+def main(client_class):
 
-    client = PersistentCausalClient(5000, 5001)
+    client = client_class(5000, 5001)
     client.write(0, 'A')
     client.read(1)
 
 if __name__ == "__main__":
-    main()
-    
+    parser = argparse.ArgumentParser(
+                        prog='server.py',
+                        description='Server providing causal-consistency')
+    parser.add_argument('--persistent', action='store_true')
+    args = parser.parse_args()
+
+    if args.persistent:
+        main(PersistentCausalClient)
+    else:
+        main(CausalClient)
