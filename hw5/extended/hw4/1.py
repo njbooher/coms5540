@@ -1,6 +1,6 @@
 import sys
 sys.path.append('.')
-from persistent_client import PersistentCausalClient
+from client import PersistentCausalClient
 from multiprocessing import Pool
 from io import StringIO
 from contextlib import redirect_stdout
