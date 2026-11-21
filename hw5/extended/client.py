@@ -29,13 +29,28 @@ class CausalClient:
         for i in range(NUM_REPLICAS):
             self.context[i] = max(self.context[i], timestamp[i])
 
-    def send_message(self, message, port=None, replica=None, timeout=None):
-        if port is not None:
-            return common_send_message(HOST, port, message, timeout=timeout)
-        elif replica is not None:
-            return common_send_message(HOST, self.ports[replica], message, timeout=timeout)
+    def send_message(self, replica, message, timeout=None):
+        response = common_send_message(HOST, self.ports[replica], message, timeout=timeout)
+        if response.get("status") == "OK":
+            print("Result:", response.get("value", ""))
+            print("Timestamp:", response.get("timestamp"))
+            if "timestamp" in response:
+                self.update_context(response["timestamp"])
         else:
-            raise ValueError("Need a port or replica")
+            print("Server response:", response)
+        return response
+
+    def read(self, replica, bin=None):
+        if bin is not None:
+            return self.send_message(replica, {"type": "READ", "bin": bin, "context": self.context.copy()})
+        else:
+            return self.send_message(replica, {"type": "READ", "context": self.context.copy()})
+
+    def write(self, replica, value, bin=None):
+        if bin is not None:
+            self.send_message(replica, {"type": "WRITE", "bin": bin, "value": value, "context": self.context.copy()})
+        else:
+            self.send_message(replica, {"type": "WRITE", "value": value, "context": self.context.copy()})
 
 class InteractiveCausalClient(CausalClient):
     
@@ -70,8 +85,8 @@ class InteractiveCausalClient(CausalClient):
                 port = int(raw)
                 if not 1 <= port <= 65535:
                     raise ValueError("Out of range")
-                response = self.send_message(
-                    {"type": "HELLO"}, port=port, timeout=2
+                response = common_send_message(
+                    HOST, port, {"type": "HELLO"}, timeout=2
                 )
                 if (
                     response.get("status") == "OK"
@@ -94,7 +109,7 @@ class InteractiveCausalClient(CausalClient):
                     return
                 port = self.prompt_port()
                 # No client timeout: a causally blocked READ/WRITE may need to wait.
-                response = self.send_message(request, port=port)
+                response = common_send_message(HOST, port, request)
                 if response.get("status") == "OK":
                     print("Result:", response.get("value", ""))
                     print("Timestamp:", response.get("timestamp"))
@@ -162,19 +177,6 @@ class PersistentCausalClient(CausalClient):
             print("Server response:", response)
 
         return response
-
-    def read(self, replica, bin=None):
-        if bin is not None:
-            return self.send_message(replica, {"type": "READ", "bin": bin, "context": self.context.copy()})
-        else:
-            return self.send_message(replica, {"type": "READ", "context": self.context.copy()})
-
-    def write(self, replica, value, bin=None):
-        if bin is not None:
-            self.send_message(replica, {"type": "WRITE", "bin": bin, "value": value, "context": self.context.copy()})
-        else:
-            self.send_message(replica, {"type": "WRITE", "value": value, "context": self.context.copy()})
-
 
 if __name__ == "__main__":
     client = InteractiveCausalClient()
