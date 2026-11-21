@@ -87,10 +87,15 @@ condition = threading.Condition()
 def clock_ge(clock_a, clock_b):
     """
     Return True iff clock_a >= clock_b component-wise.
-
-    TODO: implement.
     """
-    raise NotImplementedError
+    if len(clock_a) != len(clock_b):
+        raise ValueError("clock_ge was provided invalid clocks")
+
+    for i in range(len(clock_a)):
+        if clock_a[i] < clock_b[i]:
+            return False
+
+    return True
 
 
 def can_apply_update(timestamp, origin):
@@ -99,10 +104,18 @@ def can_apply_update(timestamp, origin):
     causally ready at this replica.
 
     This function is called while 'condition' is held.
-
-    TODO: implement the causal-delivery test from the assignment.
     """
-    raise NotImplementedError
+
+    if vector_clock[origin] != (timestamp[origin] - 1):
+        return False
+
+    for i in range(NUM_REPLICAS):
+        if i == origin:
+            continue
+        if timestamp[i] > vector_clock[i]:
+            return False
+    
+    return True
 
 
 def apply_update(update):
@@ -110,13 +123,11 @@ def apply_update(update):
     Apply an UPDATE that is already known to be causally ready.
 
     This function is called while 'condition' is held.
-
-    TODO:
-      1. Append update["value"] to data.
-      2. Update the appropriate vector-clock component.
-      3. Do NOT create another UPDATE; this write originated elsewhere.
     """
-    raise NotImplementedError
+    global data
+    data += update['value']
+    vector_clock[update['origin']] = update['timestamp'][update['origin']]
+    condition.notify_all()
 
 
 def check_pending_updates():
@@ -125,10 +136,14 @@ def check_pending_updates():
     causally ready. Continue until no additional update can be applied.
 
     This function is called while 'condition' is held.
-
-    TODO: implement.
     """
-    raise NotImplementedError
+    applied_update = True
+    while applied_update:
+        applied_update = False
+        for update in pending_updates:
+            if can_apply_update(update['timestamp'], update['origin']):
+                apply_update(update)
+                applied_update = True
 
 
 # ----------------------------------------------------------------------
@@ -143,12 +158,10 @@ def handle_read(message):
             "type": "READ",
             "context": [c0, c1, c2]
         }
-
-    TODO:
-      * wait until vector_clock >= client context
-      * return current data and a COPY of vector_clock
     """
-    raise NotImplementedError
+    with condition:
+        condition.wait_for(lambda: clock_ge(vector_clock, message['context']))
+        return {'status': 'OK', 'value': data, 'timestamp': vector_clock.copy()}
 
 
 def handle_write(message):
@@ -159,22 +172,34 @@ def handle_write(message):
             "value": "A",
             "context": [c0, c1, c2]
         }
+    """
 
-    TODO:
-      1. Wait until local vector_clock >= client context.
-      2. Append value to local data.
-      3. Increment vector_clock[replica_id].
-      4. Make a COPY of the resulting timestamp.
-      5. Construct an UPDATE message.
-      6. Release the condition lock before network communication.
-      7. Propagate the UPDATE to both peer replicas.
-      8. Return the local value and timestamp to the client.
+    global data
 
+    update_message = {
+        'type': 'UPDATE',
+        'origin': replica_id
+    }
+
+    with condition:
+        condition.wait_for(lambda: clock_ge(vector_clock, message['context']))
+        data += message['value']
+        update_message['value'] = message['value']
+        vector_clock[replica_id] += 1
+        update_message['timestamp'] = vector_clock.copy()
+        condition.notify_all()
+    
+    for peer_id in range(NUM_REPLICAS):
+        if peer_id == replica_id:
+            continue
+        send_to_peer(peer_id, update_message)
+    
+    """
     The originating replica does not need to wait for a peer UPDATE to
     become causally applicable. The peer acknowledges receipt/buffering.
     """
-    raise NotImplementedError
 
+    return {'status': 'OK', 'value': update_message['value'], 'timestamp': update_message['timestamp']}
 
 def handle_update(message):
     """
@@ -185,17 +210,23 @@ def handle_update(message):
             "timestamp": [t0, t1, t2],
             "origin": 0
         }
+    """
+    with condition:
+        
+        if can_apply_update(message['timestamp'], message['origin']):
+            apply_update(message)
+        else:
+            pending_updates.append(message)
+    
+        check_pending_updates()
 
-    TODO:
-      * if causally ready, apply the UPDATE and then recheck pending updates
-      * otherwise, put the UPDATE in pending_updates
-      * notify waiting READ/WRITE threads if vector_clock advanced
-
+    """
     Return an acknowledgement after the UPDATE has been received and either
     applied or safely buffered. The acknowledgement does NOT mean that a
     buffered update has already been applied.
     """
-    raise NotImplementedError
+
+    return {'status': 'OK', 'value': message['value'], 'timestamp': message['timestamp']}
 
 
 def handle_request(message):
