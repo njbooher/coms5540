@@ -14,9 +14,6 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.3.0(supports-color@10.2.2))
-      '@inrupt/solid-client-authn-browser':
-        specifier: ^5.0.3
-        version: 5.0.3
       '@jbrowse/cli':
         specifier: ^4.3.0
         version: 4.3.0(supports-color@10.2.2)
@@ -546,16 +543,6 @@ packages:
   '@humanwhocodes/retry@0.4.3':
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
-
-  '@inrupt/oidc-client-ext@5.0.3':
-    resolution: {integrity: sha512-09cX4d8yZCXTg3Sfc2Pz/NQf3NmhfR0+Fbs1j1IsikyxL5+nPSJKTLTjZVqeu672wUouDkk8DDtQctGuu8Txvw==}
-
-  '@inrupt/solid-client-authn-browser@5.0.3':
-    resolution: {integrity: sha512-GQYI0C4wc/KyJrpbR2zAQpAS2r6TwN+91b4ezHcIMzx4n9nVSuPK/azosI2E6SjtMb67Z5mDsIfHE3+2oH84hg==}
-
-  '@inrupt/solid-client-authn-core@5.0.3':
-    resolution: {integrity: sha512-ZZdJUhmfnVP0FQMe0936IcKvmdUHWtI3pAcgeCjci0nUBmhiDw5hlqBH49XXzQF1cvMPbeHFPKxOfLY9wxKiIA==}
-    engines: {node: ^22.0.0 || ^24.0.0}
 
   '@jbrowse/cli@4.3.0':
     resolution: {integrity: sha512-oyjFrkcjPzmUqjvBQQoDrSssXAWADEFvKOVY1w9VoHYwEiIZlHYW3pXKRlwxswoMtiJv8TEGGJSWy7Dnf+vW/w==}
@@ -2007,10 +1994,6 @@ packages:
   events-universal@1.0.1:
     resolution: {integrity: sha512-LUd5euvbMLpwOF8m6ivPCbhQeSiYVNb8Vs0fQ8QjXo0JTkEHpz8pxdQf0gStltaPpw0Cca8b39KxvK9cfKRiAw==}
 
-  events@3.3.0:
-    resolution: {integrity: sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q==}
-    engines: {node: '>=0.8.x'}
-
   execa@5.1.1:
     resolution: {integrity: sha512-8uSpZZocAZRBAPIEINJj3Lo9HyGitllczc27Eh5YYojjMFMn8yHMDMaUHE2Jqfq05D/wucwI4JGURyXt1vchyg==}
     engines: {node: '>=10'}
@@ -2458,9 +2441,6 @@ packages:
     resolution: {integrity: sha512-8d86Wp69y6oHp+0KWC7QYta0A3DaU8qdE0iR3tC7isxOg48kPLiMBbzsnY72YOc+P0WjUR6F0iTzQGjOj5O5Sw==}
     hasBin: true
 
-  jose@6.3.1:
-    resolution: {integrity: sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg==}
-
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
@@ -2508,10 +2488,6 @@ packages:
   jsx-ast-utils@3.3.5:
     resolution: {integrity: sha512-ZZow9HBI5O6EPgSJLUb8n2NKgmVWTwCvHGwFuJlMjvLFqlGG6pjirPhtdsseaLZjSibD8eegzmYpUZwoIlj2cQ==}
     engines: {node: '>=4.0'}
-
-  jwt-decode@4.0.0:
-    resolution: {integrity: sha512-+KJGIyHgkGuIq3IEBNftfhW/LfWhXUIY6OmyVWjliu5KH1y0fw7VQ8YndE2O4qZdMSd9SqbnC8GOcZEy0Om7sA==}
-    engines: {node: '>=18'}
 
   keyv@4.5.4:
     resolution: {integrity: sha512-oxVHkHR/EJf2CNXnWxRLW6mg7JyCCUcG0DtEGmL2ctUo1PNTin1PUil+r/+4r5MpVgC/fn1kjsx7mjSujKqIpw==}
@@ -2722,10 +2698,6 @@ packages:
 
   obug@2.1.1:
     resolution: {integrity: sha512-uTqF9MuPraAQ+IsnPf366RG4cP9RtUi7MLO1N3KEc+wb0a6yKpeL0lmk2IB1jY5KHPAlTc6T/JRdC/YqxHNwkQ==}
-
-  oidc-client-ts@3.5.0:
-    resolution: {integrity: sha512-l2q8l9CTCTOlbX+AnK4p3M+4CEpKpyQhle6blQkdFhm0IsBqsxm15bYaSa11G7pWdsYr6epdsRZxJpCyCRbT8A==}
-    engines: {node: '>=18'}
 
   on-finished@2.4.1:
     resolution: {integrity: sha512-oVlzkg3ENAhCk2zdv7IJwd/QUD4z2RxRwpkcGY8psCVcCYZNq4wYnVWALHM+brtuJjePWiYF/ClmuDr8Ch5+kg==}
@@ -3439,10 +3411,6 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  uuid@14.0.3:
-    resolution: {integrity: sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==}
-    hasBin: true
-
   vary@1.1.2:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
     engines: {node: '>= 0.8'}
@@ -4060,27 +4028,6 @@ snapshots:
   '@humanwhocodes/module-importer@1.0.1': {}
 
   '@humanwhocodes/retry@0.4.3': {}
-
-  '@inrupt/oidc-client-ext@5.0.3':
-    dependencies:
-      '@inrupt/solid-client-authn-core': 5.0.3
-      jose: 6.3.1
-      oidc-client-ts: 3.5.0
-      uuid: 14.0.3
-
-  '@inrupt/solid-client-authn-browser@5.0.3':
-    dependencies:
-      '@inrupt/oidc-client-ext': 5.0.3
-      '@inrupt/solid-client-authn-core': 5.0.3
-      events: 3.3.0
-      jose: 6.3.1
-      uuid: 14.0.3
-
-  '@inrupt/solid-client-authn-core@5.0.3':
-    dependencies:
-      events: 3.3.0
-      jose: 6.3.1
-      uuid: 14.0.3
 
   '@jbrowse/cli@4.3.0(supports-color@10.2.2)':
     dependencies:
@@ -5690,8 +5637,6 @@ snapshots:
     transitivePeerDependencies:
       - bare-abort-controller
 
-  events@3.3.0: {}
-
   execa@5.1.1:
     dependencies:
       cross-spawn: 7.0.6
@@ -6165,8 +6110,6 @@ snapshots:
       split2: 4.2.0
       tmp: 0.2.5
 
-  jose@6.3.1: {}
-
   js-tokens@4.0.0: {}
 
   js-yaml@4.1.1:
@@ -6222,8 +6165,6 @@ snapshots:
       array.prototype.flat: 1.3.3
       object.assign: 4.1.7
       object.values: 1.2.1
-
-  jwt-decode@4.0.0: {}
 
   keyv@4.5.4:
     dependencies:
@@ -6408,10 +6349,6 @@ snapshots:
       es-object-atoms: 1.1.1
 
   obug@2.1.1: {}
-
-  oidc-client-ts@3.5.0:
-    dependencies:
-      jwt-decode: 4.0.0
 
   on-finished@2.4.1:
     dependencies:
@@ -7332,8 +7269,6 @@ snapshots:
       react: 19.2.5
 
   util-deprecate@1.0.2: {}
-
-  uuid@14.0.3: {}
 
   vary@1.1.2: {}
 

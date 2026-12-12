@@ -4,13 +4,21 @@ import { BaseInternetAccountConfig } from '@jbrowse/core/pluggableElementTypes/m
 import type { Instance } from '@jbrowse/mobx-state-tree'
 
 /**
- * #config SolidTokenInternetAccount
+ * #config SolidOAuthInternetAccount
  */
 function x() {} // eslint-disable-line @typescript-eslint/no-unused-vars
 
-const SolidTokenConfigSchema = ConfigurationSchema(
-  'SolidTokenInternetAccount',
+const SolidOAuthConfigSchema = ConfigurationSchema(
+  'SolidOAuthInternetAccount',
   {
+    /**
+     * #slot
+     */
+    tokenType: {
+      description: 'a custom name for a token to include in the header',
+      type: 'string',
+      defaultValue: 'Bearer',
+    },
     /**
      * #slot
      */
@@ -29,8 +37,7 @@ const SolidTokenConfigSchema = ConfigurationSchema(
   },
 )
 
-export type SolidTokenInternetAccountConfigModel = typeof SolidTokenConfigSchema
-
-export type SolidTokenInternetAccountConfig =
-  Instance<SolidTokenInternetAccountConfigModel>
-export default SolidTokenConfigSchema
+export type SolidOAuthInternetAccountConfigModel = typeof SolidOAuthConfigSchema
+export type SolidOAuthInternetAccountConfig =
+  Instance<SolidOAuthInternetAccountConfigModel>
+export default SolidOAuthConfigSchema

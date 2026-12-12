@@ -34,7 +34,6 @@
     "@emotion/react": "^11.14.0",
     "concurrently": "^10.0.3",
     "@eslint/js": "^10.0.1",
-    "@inrupt/solid-client-authn-browser": "^5.0.3",
     "@jbrowse/cli": "^4.3.0",
     "@jbrowse/core": "^4.3.0",
     "@jbrowse/mobx-state-tree": "^5.6.0",

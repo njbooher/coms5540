@@ -2,9 +2,9 @@ import Plugin from '@jbrowse/core/Plugin'
 import InternetAccountType from '@jbrowse/core/pluggableElementTypes/InternetAccountType'
 
 import {
-  configSchema as SolidTokenConfigSchema,
-  modelFactory as SolidTokenInternetAccountModelFactory,
-} from './SolidTokenModel'
+  configSchema as SolidOAuthConfigSchema,
+  modelFactory as SolidOAuthInternetAccountModelFactory,
+} from './SolidOAuthModel'
 import { version } from './version'
 
 import type PluginManager from '@jbrowse/core/PluginManager'
@@ -19,12 +19,11 @@ export default class SolidAuthPlugin extends Plugin {
     console.log('installing plugin')
 
     pluginManager.addInternetAccountType(() => new InternetAccountType({
-        name: 'SolidTokenInternetAccount',
-        configSchema: SolidTokenConfigSchema,
-        stateModel: SolidTokenInternetAccountModelFactory(SolidTokenConfigSchema)
+        name: 'SolidOAuthInternetAccount',
+        configSchema: SolidOAuthConfigSchema,
+        stateModel: SolidOAuthInternetAccountModelFactory(SolidOAuthConfigSchema)
       }
-      )
-    )
+    ))
   }
 
 }
