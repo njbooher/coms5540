@@ -1,0 +1,92 @@
+{
+  "plugins": [
+    {
+      "name": "Template",
+      "url": "solid_auth_plugin.js"
+    }
+  ],
+  "assemblies": [
+    {
+      "name": "pxo99a",
+      "sequence": {
+        "type": "ReferenceSequenceTrack",
+        "trackId": "pxo99a-ReferenceSequenceTrack",
+        "adapter": {
+          "type": "IndexedFastaAdapter",
+          "fastaLocation": {
+            "uri": "http://localhost:3000/genome-stuff/pxo99a/pxo99a.fa",
+            "locationType": "UriLocation",
+            "internetAccountId": "solidOAuth"
+          },
+          "faiLocation": {
+            "uri": "http://localhost:3000/genome-stuff/pxo99a/pxo99a.fa.fai",
+            "locationType": "UriLocation",
+            "internetAccountId": "solidOAuth"
+          }
+        }
+      }
+    },
+    
+    {
+      "name": "bls256",
+      "sequence": {
+        "type": "ReferenceSequenceTrack",
+        "trackId": "bls256-ReferenceSequenceTrack",
+        "adapter": {
+          "type": "IndexedFastaAdapter",
+          "fastaLocation": {
+            "uri": "http://localhost:3000/genome-stuff/bls256/bls256.fa",
+            "locationType": "UriLocation",
+            "internetAccountId": "solidOAuth"
+          },
+          "faiLocation": {
+            "uri": "http://localhost:3000/genome-stuff/bls256/bls256.fa.fai",
+            "locationType": "UriLocation",
+            "internetAccountId": "solidOAuth"
+          }
+        }
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "type": "FeatureTrack",
+      "trackId": "pxo99a-genes",
+      "name": "PXO99A Genes",
+      "assemblyNames": ["pxo99a"],
+      "adapter": {
+        "type": "Gff3Adapter",
+        "gffLocation": {
+          "locationType": "UriLocation",
+          "uri": "http://localhost:3000/genome-stuff/pxo99a/pxo99a.gff3",
+          "internetAccountId": "solidOAuth"
+        }
+      }
+    },
+    {
+      "type": "FeatureTrack",
+      "trackId": "bls256-genes",
+      "name": "BLS256 Genes",
+      "assemblyNames": ["bls256"],
+      "adapter": {
+        "type": "Gff3Adapter",
+        "gffLocation": {
+          "locationType": "UriLocation",
+          "uri": "http://localhost:3000/genome-stuff/bls256/bls256.gff3",
+          "internetAccountId": "solidOAuth"
+        }
+      }
+    }
+  ],
+  "internetAccounts": [
+    {
+      "type": "SolidOAuthInternetAccount",
+      "internetAccountId": "solidOAuth",
+      "domains": ["localhost:3000"],
+      "issuerUrl": "http://localhost:3000/"
+    }
+  ],
+  "configuration": {
+    "disableAnalytics": true
+  }
+}
