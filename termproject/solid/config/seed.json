@@ -1,0 +1,9 @@
+[
+  {
+    "email": "hello@example.com",
+    "password": "password",
+    "pods": [
+      { "name": "genome-stuff" }
+    ]
+  }
+]
