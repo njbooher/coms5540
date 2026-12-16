@@ -65,6 +65,20 @@
     },
     {
       "type": "FeatureTrack",
+      "trackId": "pxo99a-features",
+      "name": "PXO99A Features",
+      "assemblyNames": ["pxo99a"],
+      "adapter": {
+        "type": "BedAdapter",
+        "bedLocation": {
+          "locationType": "UriLocation",
+          "uri": "http://localhost:3000/genome-stuff/pxo99a/pxo99a.txt",
+          "internetAccountId": "solidOAuth"
+        }
+      }
+    },
+    {
+      "type": "FeatureTrack",
       "trackId": "bls256-genes",
       "name": "BLS256 Genes",
       "assemblyNames": ["bls256"],
@@ -73,6 +87,20 @@
         "gffLocation": {
           "locationType": "UriLocation",
           "uri": "http://localhost:3000/genome-stuff/bls256/bls256.gff3",
+          "internetAccountId": "solidOAuth"
+        }
+      }
+    },
+    {
+      "type": "FeatureTrack",
+      "trackId": "bls256-features",
+      "name": "BLS256 Features",
+      "assemblyNames": ["bls256"],
+      "adapter": {
+        "type": "BedAdapter",
+        "bedLocation": {
+          "locationType": "UriLocation",
+          "uri": "http://localhost:3000/genome-stuff/bls256/bls256.txt",
           "internetAccountId": "solidOAuth"
         }
       }

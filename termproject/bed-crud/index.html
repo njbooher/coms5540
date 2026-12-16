@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width">
+        <title>BED File Editor</title>
+        <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+    </head>
+
+    <body>
+        <h1>BED File Editor</h1>
+
+        <div id="loading">
+            <p>Loading...</p>
+        </div>
+
+        <div id="auth-guest" hidden>
+            <p>Hi there!</p>
+            <p>
+                This page is a simple <a href="https://solidproject.org/" target="_blank">Solid application</a> based on the <a href="https://github.com/0dataapp/hello/tree/main/solid/solid-rest-api" target="_blank">solid-rest-api</a> demo.
+            </p>
+            <p>
+                It edits a <a href="https://en.wikipedia.org/wiki/BED_(file_format)">BED file</a> stored in a Solid pod.
+            </p>
+
+            <button id="login-button" type="button" onclick="login()">Log in with Solid</button>
+
+        </div>
+
+        <div id="auth-user" hidden>
+            <p>Hello, <span id="username"></span>!</p>
+            <button id="logout-button" type="button" onclick="logout()">Log out</button>
+
+            <h2>Your BED File Features</h2>
+            <ul id="features"></ul>
+            <button type="button" onclick="createFeature()">Create new feature</button>
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/n3@2.13.12/browser/n3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@inrupt/solid-client-authn-browser@5.0.3/dist/solid-client-authn.bundle.js"></script>
+    <script src="solid.js"></script>
+    <script src="main.js"></script>
+
+    </body>
+
+</html>
