@@ -6,11 +6,9 @@ Start the server container with
 
 ```
 podman pull node:26-slim
-podman network create solid-term-project
 podman run -it --rm \
     --no-hosts \
     --name solid-server \
-    --network solid-term-project \
     -p 3000:3000 \
     -v ./config:/opt/solid-config:Z \
     -v ./sample-data:/opt/solid-sample-data:Z \
@@ -24,7 +22,7 @@ podman run -it --rm \
 In the container, run
 
 ```
-npx @solid/community-server \
+npx @solid/community-server@7.3.1 \
     --seedConfig /opt/solid-config/seed.json \
     --config /opt/solid-config/config.json \
     --rootFilePath /opt/solid-storage \
@@ -45,7 +43,7 @@ cp -R bls256 pxo99a /opt/solid-storage/genome-stuff
 Now start the server again with:
 
 ```
-npx @solid/community-server \
+npx @solid/community-server@7.3.1 \
     --config /opt/solid-config/config.json \
     --rootFilePath /opt/solid-storage \
     --baseUrl http://localhost:3000/
