@@ -1,38 +1,12 @@
 # jbrowse-solid-auth
 
-Template for creating JBrowse 2 plugins using rollup and pnpm.
+Fork of [jbrowse-plugin-template](https://github.com/GMOD/jbrowse-plugin-template) that integrates with the Solid server.
+
+Most of the code for [SolidOAuthModel] is borrowed from the builtin [OAuthModel](https://github.com/GMOD/jbrowse-components/tree/v4.3.0/plugins/authentication/src/OAuthModel). I couldn't figure out how to extend it.
 
 ## Setup
 
 Requires [pnpm](https://pnpm.io/installation) (`npm install -g pnpm`).
-
-Via GitHub CLI:
-
-```console
-gh repo create jbrowse-plugin-my-project --template GMOD/jbrowse-solid-auth
-cd jbrowse-plugin-my-project
-pnpm install
-```
-
-Or clone manually:
-
-```console
-git clone https://github.com/GMOD/jbrowse-solid-auth.git jbrowse-plugin-my-project
-cd jbrowse-plugin-my-project
-rm -rf .git && git init
-pnpm install
-```
-
-### Renaming the plugin
-
-The plugin name appears in several places that must all stay in sync:
-
-| File | What to change |
-|---|---|
-| `package.json` | `name` field |
-| `rollup.config.mjs` | `name` in output and `outfile` names |
-| `src/index.ts` | class name and `name` field |
-| `config.json` | plugin `name` and `url` |
 
 ## Development
 

@@ -1,5 +1,7 @@
 # solid
 
+Provides a deployment of the [Community Solid Server](https://communitysolidserver.github.io/CommunitySolidServer/7.x/) v7.3.1 and pre-populates it with sample data for bacterial genomics.
+
 ## Start Container
 
 Start the server container with
@@ -16,8 +18,10 @@ podman run -it --rm \
     --entrypoint bash \
     node:26-slim
 ```
-## Initialization
 
+If you use docker rather than podman, you may need to tweak that command a bit.
+
+## First-Time Initialization
 
 In the container, run
 
@@ -47,4 +51,19 @@ npx @solid/community-server@7.3.1 \
     --config /opt/solid-config/config.json \
     --rootFilePath /opt/solid-storage \
     --baseUrl http://localhost:3000/
+```
+
+## Use App
+
+In your browser, navigate to
+
+```
+http://localhost:3000/.account/
+```
+
+The pre-populated account credentials are:
+
+```
+Email: hello@example.com
+Password: password
 ```

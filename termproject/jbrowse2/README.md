@@ -1,6 +1,14 @@
 # jbrowse2
 
-Start the server container with
+Provides a deployment of [JBrowse](https://jbrowse.org/jb2/) 4.3.0 and configuration integrating with the `solid` server.
+
+`webroot/solid_auth_plugin.js` is a copy of `jbrowse-solid-auth/dist/out.js`.
+
+## Start Container
+
+First, ensure that the `solid` server is running by following the README in that directory.
+
+Then start the server container with
 
 ```
 podman run -it --rm \
@@ -13,9 +21,31 @@ podman run -it --rm \
     node:26-slim
 ```
 
-In the container, start the server with
+If you use docker rather than podman, you may need to tweak that command a bit.
+
+## Start Server
+
+In the container, run
 
 ```
 npx serve -S -l 5000 /opt/jbrowse-webroot
 ```
 
+## Use App
+
+In your browser, navigate to
+
+```
+http://localhost:5000/
+```
+
+Beginner instructions for using JBrowse are available [here](https://jbrowse.org/jb2/docs/user_guides/basic_usage/).
+
+When attempting to view tracks for PXO99A and BLS256, the browser will attempt to open an OAuth consent popup for the Solid server.
+
+If you did not previously authenticate with the Solid pod prior, the credentials you will need are:
+
+```
+Email: hello@example.com
+Password: password
+```
