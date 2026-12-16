@@ -49,3 +49,5 @@ If you did not previously authenticate with the Solid pod prior, the credentials
 Email: hello@example.com
 Password: password
 ```
+
+After authenticating and opening a genome view, click the 'Open Track Selector' button and select one or more tracks to show on the viewer. The data is loaded from the Solid pod.
