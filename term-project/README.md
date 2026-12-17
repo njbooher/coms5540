@@ -1,7 +1,7 @@
 # Term Project Written Report
 
 The implementation of this project can be found here:
-https://github.com/njbooher/coms5540/tree/main/termproject
+https://github.com/njbooher/coms5540/tree/main/term-project
 
 ## Problem Definition
 
@@ -84,17 +84,17 @@ This configuration has not been tested for storing data across multiple differen
 
 ## References
 
-1. Solid Project - [About Solid](https://solidproject.org/about)
+1. [Solid Project - About Solid](https://solidproject.org/about)
   
    A short introduction to the motivation and basic architecture of Solid.
 
-2. Community Solid Server - [Documentation](https://communitysolidserver.github.io/CommunitySolidServer/7.x/)
+2. [Community Solid Server - Documentation](https://communitysolidserver.github.io/CommunitySolidServer/7.x/)
 
    Documentation for the open-source Community Solid Server.
 
 3. [Solid Hello World](https://github.com/0dataapp/hello/tree/main/solid/solid-rest-api) (REST API)
 
-   Source of the start application that `bed-cred` is based on.
+   Source of the start application that `bed-editor` is based on.
 
 4. [JBrowse](https://jbrowse.org/jb2/)
 
