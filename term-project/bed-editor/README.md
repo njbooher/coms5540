@@ -15,7 +15,7 @@ podman run -it --rm \
     --no-hosts \
     --name bed-editor-server \
     -p 7000:7000 \
-    -v ./:/opt/bed-editor:Z \
+    -v ./webroot:/opt/bed-editor-webroot:Z \
     --entrypoint bash \
     node:24-slim
 ```
@@ -27,7 +27,7 @@ If you use docker rather than podman, you may need to tweak that command a bit.
 In the container, start the server with
 
 ```
-cd  /opt/bed-editor
+cd  /opt/bed-editor-webroot
 npx vite .
 ```
 
