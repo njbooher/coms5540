@@ -37,16 +37,22 @@ async function loadBedFile() {
     var fileLines = fileContents.split('\n');
     for (var i = 0; i < fileLines.length; i++) {
         if (fileLines[i]) {
-            var [chromosome, startPos, endPos, name] = fileLines[i].split('\t')
-            appendFeatureItem(chromosome, startPos, endPos, name);
+            var [chromosome, startPos, endPos, name, score, strand] = fileLines[i].split('\t')
+            appendFeatureItem(name, strand, startPos, endPos, name);
         }
     }
 }
 
 async function createFeature() {
-    const chromosome = prompt('Chromosome');
 
-    if (!chromosome)
+    const name = prompt('Feature Name');
+
+    if (!name)
+        return;
+
+    const strand = prompt('Strand (+ or -)');
+
+    if (!strand)
         return;
 
     const startPos = prompt('Start Position');
@@ -59,18 +65,14 @@ async function createFeature() {
     if (!endPos)
         return;
 
-    const name = prompt('Name');
 
-    if (!name)
-        return;
-
-    const feature = await performFeatureCreation(chromosome, startPos, endPos, name);
+    const feature = await performFeatureCreation(name, strand, startPos, endPos);
 
     if (!feature) {
         return;
     }
 
-    appendFeatureItem(chromosome, startPos, endPos, name);
+    appendFeatureItem(name, strand, startPos, endPos);
 }
 
 async function deleteFeature(featureName, featureElement, button) {
@@ -85,22 +87,30 @@ function removeFeatureObject(feature) {
     document.querySelector(`li[data-id="${ feature.id }"]`).remove();
 }
 
-function appendFeatureItem(chromosome, startPos, endPos, name) {
+function appendFeatureItem(name, strand, startPos, endPos) {
     const featureItem = document.createElement('li');
 
     featureItem.dataset.id = name;
 
     featureItem.innerHTML = `
-        <button
-            type="button"
-            onclick="deleteFeature('${name}', this.parentElement, this)"
-        >
-            Delete
-        </button>
-        <span>${chromosome}</span>
-        <span>${startPos}</span>
-        <span>${endPos}</span>
-        <span>${name}</span>
+
+        <dl>
+            <dt>Feature Name</dt>
+            <dd>${name}</dd>
+            <dt>Strand</dt>
+            <dd>${strand}</dd>
+            <dt>Start Position</dt>
+            <dd>${startPos}</dd>
+            <dt>End Position</dt>
+            <dd>${endPos}</dd>
+            <dt>Actions</dt>
+            <dd>
+                <button type="button" onclick="deleteFeature('${name}', this.parentElement, this)">
+                    Delete
+                </button>
+            </dd>
+        </dl>
+
     `;
 
     document.getElementById('features').appendChild(featureItem);
@@ -141,9 +151,9 @@ async function updateBedFile(contents) {
 }
 
 
-async function performFeatureCreation(chromosome, startPos, endPos, name) {
+async function performFeatureCreation(name, strand, startPos, endPos) {
 
-    bedFileContents = bedFileContents + [chromosome, startPos, endPos, name].join('\t') + '\n'
+    bedFileContents = bedFileContents + ["CP000967.2", startPos, endPos, name, "0", strand].join('\t') + '\n'
 
     updateBedFile(bedFileContents);
 
