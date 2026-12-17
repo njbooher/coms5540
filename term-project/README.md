@@ -52,7 +52,9 @@ The `jbrowse-solid-auth` directory implements a plugin that the `jbrowse` instal
 
 ### Requirements
 
-You will need cli access to [podman](https://podman.io/) or [docker](https://www.docker.com/products/docker-desktop/), and a web browser running on the same host as the container. All included scripts assume you're using podman. You may need to tweak them for docker.
+This software is only supported on Linux fedora 7.3.9-300.fc45.x86_64.
+
+You will need cli access to [podman](https://podman.io/), and a web browser running on the same host as the container.
 
 ### Usage Instructions
 Instructions for using each component are given in the `README.md` file of the respective directories.
