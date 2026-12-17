@@ -1,4 +1,4 @@
-# bed-crud
+# bed-editor
 
 Reads and writes bed files for display on jbrowse
 
@@ -13,9 +13,9 @@ Then start the server container with
 ```
 podman run -it --rm \
     --no-hosts \
-    --name bed-crud-server \
+    --name bed-editor-server \
     -p 7000:7000 \
-    -v ./:/opt/bed-crud:Z \
+    -v ./:/opt/bed-editor:Z \
     --entrypoint bash \
     node:24-slim
 ```
@@ -27,7 +27,7 @@ If you use docker rather than podman, you may need to tweak that command a bit.
 In the container, start the server with
 
 ```
-cd  /opt/bed-crud
+cd  /opt/bed-editor
 npx vite .
 ```
 

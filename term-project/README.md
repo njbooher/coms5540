@@ -39,7 +39,7 @@ The Solid server also provides authentication and authorization to secure access
 
 ### BED File Editor
 
-The `bed-crud` directory contains a very simple BED file editor that can handle modifications to a single file in a single Solid pod. 
+The `bed-editor` directory contains a very simple BED file editor that can handle modifications to a single file in a single Solid pod. 
 
 It borrows extensively from https://github.com/0dataapp/hello/tree/main/solid/solid-rest-api
 
@@ -61,7 +61,7 @@ The intended order for starting the components is:
 
 1. `solid` server
 2. `jbrowse` viewer
-3. `bed-crud` editor.
+3. `bed-editor` editor.
 
 The `jbrowse-solid-auth` directory is not needed for normal operation.
 
@@ -70,7 +70,7 @@ The `jbrowse-solid-auth` directory is not needed for normal operation.
 This project successfully accomplishes the goals of:
 
 1. Storing genome sequencing data on a user-controlled medium (`solid` server)
-2. Providing an editor for creating and storing annotations of that data on the user-controlled medium (`bed-crud` app)
+2. Providing an editor for creating and storing annotations of that data on the user-controlled medium (`bed-editor` app)
 3. Providing a viewer that loads the data and annotations from the user-controlled medium (`jbrowse` app and plugin)
 
 This configuration is only suitable for use in a development environment. Do not use it to create a deployment reachable from the public internet under any circumstances.
