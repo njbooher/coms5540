@@ -2,7 +2,7 @@
 
 ## Problem Definition
 
-The cost of complete sequencing of a human genome has dropped sharply in the last decade. For example, some providers offer sequencing with raw data access for a few hundred dollars. 
+The cost of complete sequencing of a human genome has dropped sharply in the last decade. Some providers offer sequencing with raw data access for a few hundred dollars. 
 
 At a high level, genetic analysis requires 3 types of tools:
 
@@ -10,15 +10,13 @@ At a high level, genetic analysis requires 3 types of tools:
 2. An editor for annotating that data with features
 3. A viewer for displaying the data and annotations in useful ways
 
-Numerous existing projects handle 2 and 3, and there already exist projects that combine them all into one platform \(e.g. [Galaxy](https://galaxyproject.org/)).
-
-Users who interested in exploring this data may be hesistant about storing that data with a third party. 
+Numerous projects are available for each of these, and some projects combine them all into one platform \(e.g. [Galaxy](https://galaxyproject.org/)).
 
 The [Solid project](https://solidproject.org/) aims to provide a means for people to have control over their data, and in principle could serve as a storage medium for sequencing data. However, it has been relatively overlooked by existing sequence analysis tools and needs to be integrated with them before it becomes useful for this purpose.
 
 ## Conceptual Design
 
-To demonstrate decoupling the storage of sequence data from the applications that access it, I:
+To demonstrate that Solid can be used to store sequence data, I:
 
 1. Demonstrate how to set up a basic Solid pod with sample data for bacterial genomes.
 2. Implement a simple [BED File](https://en.wikipedia.org/wiki/BED_\(file_format\)) editor for annotating that data.
@@ -40,7 +38,7 @@ The Solid server also provides authentication and authorization to secure access
 
 The `bed-editor` directory contains a very simple BED file editor based on the [solid-rest-api](https://github.com/0dataapp/hello/tree/main/solid/solid-rest-api) demo project. It can handle modifications to a single file in a single Solid pod, assumes it is the only app editing the file, and doesn't attempt to handle concurrent modifications. 
 
-The app is implemented entirely in client-side javascript, but is served by a node webserver as suggested by `solid-rest-api`.
+The  app is entirely client-side javascript, but is served by a node webserver for convenience.
 
 ### Genome Browser
 
