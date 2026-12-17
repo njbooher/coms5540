@@ -155,7 +155,7 @@ async function performFeatureDeletion(name) {
 
     var newBedFileContents = bedFileContents.split('\n').filter(
         function (line) { 
-            return !line.endsWith('\t' + name) 
+            return !line.includes('\t' + name + '\t') 
         }
     ).join('\n')
 
