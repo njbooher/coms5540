@@ -2,56 +2,35 @@
 
 Provides a deployment of the [Community Solid Server](https://communitysolidserver.github.io/CommunitySolidServer/7.x/) v7.3.1 and pre-populates it with sample data for bacterial genomics.
 
-## Start Container
-
-Start the server container with
-
-```
-podman pull node:26-slim
-podman run -it --rm \
-    --no-hosts \
-    --name solid-server \
-    -p 3000:3000 \
-    -v ./config:/opt/solid-config:Z \
-    -v ./sample-data:/opt/solid-sample-data:Z \
-    -v ./storage:/opt/solid-storage:Z \
-    --entrypoint bash \
-    node:26-slim
-```
-
-If you use docker rather than podman, you may need to tweak that command a bit.
-
 ## First-Time Initialization
 
-In the container, run
+This section should only need to be done once.
 
-```
-npx @solid/community-server@7.3.1 \
-    --seedConfig /opt/solid-config/seed.json \
-    --config /opt/solid-config/config.json \
-    --rootFilePath /opt/solid-storage \
-    --baseUrl http://localhost:3000/
+From a terminal open to this directory, ensure you have the `node:26-slim` container available by running:
+
+```bash
+podman pull node:26-slim
 ```
 
-Once that completes, CTRL+C to quit the process.
+Then run the following to start the Solid server initilization container:
 
-Now copy the sample data into the pod that was created using:
-
-```
-cd /opt/solid-sample-data
-cp -R bls256 pxo99a /opt/solid-storage/genome-stuff
+```bash
+bash scripts/host/start-init-container.sh
 ```
 
-## Run
+When prompted to install a package, answer yes, then wait until you see `Listening to server at http://localhost:3000/` in the log output.
 
-Now start the server again with:
+The initialization is now complete. Do CTRL+C to quit the process and exit the container.
 
+## Start Server
+
+After initialization, from a terminal open to this directory, you can start the server with:
+
+```bash
+bash scripts/host/start-server-container.sh
 ```
-npx @solid/community-server@7.3.1 \
-    --config /opt/solid-config/config.json \
-    --rootFilePath /opt/solid-storage \
-    --baseUrl http://localhost:3000/
-```
+
+When prompted to install a package, answer yes.
 
 ## Use App
 
@@ -61,9 +40,14 @@ In your browser, navigate to
 http://localhost:3000/.account/
 ```
 
-The pre-populated account credentials are:
+Log in with the pre-populated account credentials:
 
 ```
 Email: hello@example.com
 Password: password
 ```
+
+If you see something like this, you are ready to [start JBrowse](../jbrowse2/README.md).
+
+![Solid Account Page](../images/solid-account-page.png)
+

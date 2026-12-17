@@ -29,12 +29,12 @@
         </div>
 
         <div id="auth-user" hidden>
-            <p>Hello, <span id="username"></span>!</p>
-            <button id="logout-button" type="button" onclick="logout()">Log out</button>
+            <p>Hello, <span id="username"></span>! <button id="logout-button" type="button" onclick="logout()">Log out</button></p>
 
             <h2>Your PXO99A BED File Features</h2>
-            <ul id="features"></ul>
             <button type="button" onclick="createFeature()">Create new feature</button>
+            <h3>Existing Features</h3>
+            <ul id="features"></ul>
         </div>
 
     <script src="https://cdn.jsdelivr.net/npm/n3@2.13.12/browser/n3.min.js"></script>

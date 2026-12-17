@@ -27,7 +27,7 @@ In this project I:
 
 ## Implementation Description
 
-More detailed information is provided in the README of each directory.
+More detailed information is provided in the `README.md` of each directory.
 
 ### Solid server
 
@@ -39,15 +39,13 @@ The Solid server also provides authentication and authorization to secure access
 
 ### BED File Editor
 
-The `bed-editor` directory contains a very simple BED file editor that can handle modifications to a single file in a single Solid pod. 
+The `bed-editor` directory contains a very simple BED file editor based on the [solid-rest-api](https://github.com/0dataapp/hello/tree/main/solid/solid-rest-api) demo project. It can handle modifications to a single file in a single Solid pod, assumes it is the only app editing the file, and doesn't attempt to handle concurrent modifications. 
 
-It borrows extensively from https://github.com/0dataapp/hello/tree/main/solid/solid-rest-api
-
-The app is implemented entirely in client-side javascript, but is served by a node webserver as suggested by `solid-rest-api`. The app assumes it is the only app editing the file and doesn't attempt to handle concurrent modifications.
+The app is implemented entirely in client-side javascript, but is served by a node webserver as suggested by `solid-rest-api`.
 
 ### Genome Browser
 
-The `jbrowse` directory contains an installation [JBrowse](https://jbrowse.org/jb2/) 4.3.0 and configuration for loading sample data from the `solid` server. This app is entirely client-side javascript, but is served by a node webserver for convenience.
+The `jbrowse` directory contains an installation of [JBrowse](https://jbrowse.org/jb2/) 4.3.0 and configuration for loading sample data from the `solid` server. This app is entirely client-side javascript, but is served by a node webserver for convenience.
 
 All data displayed by JBrowse is loaded from the Solid server with an authenticated user session.
 
@@ -55,7 +53,12 @@ The `jbrowse-solid-auth` directory implements a plugin that the `jbrowse` instal
 
 ## User Guide
 
-Instructions for using each component are given in the `README` file of the respective directories.
+### Requirements
+
+You will need cli access to [podman](https://podman.io/) or [docker](https://www.docker.com/products/docker-desktop/), and a web browser running on the same host as the container. All included scripts assume you're using podman. You may need to tweak them for docker.
+
+### Usage Instructions
+Instructions for using each component are given in the `README.md` file of the respective directories.
 
 The intended order for starting the components is:
 
@@ -73,30 +76,30 @@ This project successfully accomplishes the goals of:
 2. Providing an editor for creating and storing annotations of that data on the user-controlled medium (`bed-editor` app)
 3. Providing a viewer that loads the data and annotations from the user-controlled medium (`jbrowse` app and plugin)
 
-This configuration is only suitable for use in a development environment. Do not use it to create a deployment reachable from the public internet under any circumstances.
-
-The BED file editor has the known limitation that it only allows editting a single BED file in one of the two sequence directories.
+The BED file editor has the known limitation that it only allows editting a specific BED file in one of the two sequence directories.
 
 This configuration has not been tested for storing data across multiple different pods.
+
+**Do not use this configuration to create a deployment reachable from the public internet. It is only suitable for use in a development environment.**
 
 ## References
 
 1. Solid Project - [About Solid](https://solidproject.org/about)
-
-A short introduction to the motivation and basic architecture of Solid.
+  
+   A short introduction to the motivation and basic architecture of Solid.
 
 2. Community Solid Server - [Documentation](https://communitysolidserver.github.io/CommunitySolidServer/7.x/)
 
-Documentation for the open-source Community Solid Server.
+   Documentation for the open-source Community Solid Server.
 
 3. [Solid Hello World](https://github.com/0dataapp/hello/tree/main/solid/solid-rest-api) (REST API)
 
-Source of the start application that `bed-cred` is based on.
+   Source of the start application that `bed-cred` is based on.
 
 4. [JBrowse](https://jbrowse.org/jb2/)
 
-Information about the JBrowse genome browser.
+   Information about the JBrowse genome browser.
 
 5. [JBrowse OAuth Model](https://github.com/GMOD/jbrowse-components/tree/v4.3.0/plugins/authentication/src/OAuthModel)
 
-Information about the built-in JBrowse OAuth plugin that `jbrowse-solid-auth` is based on.
+   Information about the built-in JBrowse OAuth plugin that `jbrowse-solid-auth` is based on.

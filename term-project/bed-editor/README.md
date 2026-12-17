@@ -1,35 +1,18 @@
 # bed-editor
 
-Reads and writes bed files for display on jbrowse
-
-Borrows extensively from https://github.com/0dataapp/hello/tree/main/solid/solid-rest-api
-
-## Start Container
-
-First, ensure that the `solid` server is running by following the README in that directory.
-
-Then start the server container with
-
-```
-podman run -it --rm \
-    --no-hosts \
-    --name bed-editor-server \
-    -p 7000:7000 \
-    -v ./webroot:/opt/bed-editor-webroot:Z \
-    --entrypoint bash \
-    node:24-slim
-```
-
-If you use docker rather than podman, you may need to tweak that command a bit.
+Reads and writes a BED file stored in a Solid pod. The app is based on the [solid-rest-api](https://github.com/0dataapp/hello/tree/main/solid/solid-rest-api) demo project
 
 ## Start Server
 
-In the container, start the server with
+First, ensure that the `solid` server is running by following the [README.md](../solid/README.md).
 
+Next, from a terminal open to this directory, you can start the server with:
+
+```bash
+bash scripts/host/start-server-container.sh
 ```
-cd  /opt/bed-editor-webroot
-npx vite .
-```
+
+When prompted to install a package, answer yes.
 
 ## Use App
 
@@ -39,11 +22,22 @@ In your browser, navigate to
 http://localhost:7000/
 ```
 
-When you click the Login buttton you will be redirected to the Solid server to authenticate.
+You should see something like this:
 
-If you did not previously authenticate with the Solid pod prior, the credentials you will need are:
+![BED Editor Start Page](../images/bed-editor-start.png)
 
-```
-Email: hello@example.com
-Password: password
-```
+Click 'Log in with Solid'. The browser will redirect to an authorization page for the Solid server.
+
+![BED Editor Auth Page](../images/bed-editor-auth.png)
+
+Click Authorize. 
+
+You will be redirected back to the app and should see something like this:
+
+![BED Editor Interface](../images/bed-editor-interface.png)
+
+The list of features has been loaded from the Solid pod, specifically the `pxo99a/pxo99a.txt' file.
+
+Clicking the 'Delete' button next to a feature will remove feature from display and from that file. If you reload the JBrowse page, the feature should also have been removed from the 'PXO99A Features' track.
+
+Clicking the 'Create new feature' button will open a series of prompts to collect the information for a new feature. When complete, it will be added to the end of the features list. If you reload the JBrowse page, the feature should also now appear as part of the 'PXO99A Features' track.
