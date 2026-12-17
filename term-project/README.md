@@ -1,13 +1,8 @@
-# Term Project Written Report
-
-The implementation of this project can be found here:
-https://github.com/njbooher/coms5540/tree/main/term-project
+# Storage of DNA Sequencing Data in Solid
 
 ## Problem Definition
 
-The cost of complete sequencing of a human genome has dropped sharply in the last decade. For example, some providers offer sequencing with raw data access for a few hundred dollars. Users may be interested in exploring this data with available tools, but be hesistant about storing that data with a third party. This project explores decoupling the storage of this data from the applications that access it.
-
-## Conceptual Design
+The cost of complete sequencing of a human genome has dropped sharply in the last decade. For example, some providers offer sequencing with raw data access for a few hundred dollars. 
 
 At a high level, genetic analysis requires 3 types of tools:
 
@@ -17,9 +12,13 @@ At a high level, genetic analysis requires 3 types of tools:
 
 Numerous existing projects handle 2 and 3, and there already exist projects that combine them all into one platform \(e.g. [Galaxy](https://galaxyproject.org/)).
 
+Users who interested in exploring this data may be hesistant about storing that data with a third party. 
+
 The [Solid project](https://solidproject.org/) aims to provide a means for people to have control over their data, and in principle could serve as a storage medium for sequencing data. However, it has been relatively overlooked by existing sequence analysis tools and needs to be integrated with them before it becomes useful for this purpose.
 
-In this project I:
+## Conceptual Design
+
+To demonstrate decoupling the storage of sequence data from the applications that access it, I:
 
 1. Demonstrate how to set up a basic Solid pod with sample data for bacterial genomes.
 2. Implement a simple [BED File](https://en.wikipedia.org/wiki/BED_\(file_format\)) editor for annotating that data.
